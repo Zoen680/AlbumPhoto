@@ -1,2 +1,17 @@
 /* code css de la page index.blade.php */
 
+body {
+    background-color: #f0f4f8; /* Change la couleur de fond en gris/bleu clair */
+    font-family: Arial, sans-serif;
+    text-align: center; /* Centre tout le texte */
+    margin-top: 100px; /* Décale le contenu vers le bas */
+}
+
+h1 {
+    color: #ff4757; /* Change la couleur du titre en rouge/rose */
+}
+
+p {
+    color: #57606f; /* Change la couleur du texte en gris foncé */
+    font-size: 1.2rem;
+}
