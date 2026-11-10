@@ -13,7 +13,7 @@
     @foreach($albums as $album)
         <li>
             <strong>{{ $album->titre }}</strong> 
-            (<a href="/festivals/{{ $album->id }}">Voir les photos</a>)
+            (<a href="/{{ $album->id }}">Voir les photos</a>)
         </li>
     @endforeach
 </ul>
