@@ -8,3 +8,4 @@ use App\Http\Controllers\AlbumController;
 // });
 
 Route::get('/', [AlbumController::class, 'getAlbum']);
+
