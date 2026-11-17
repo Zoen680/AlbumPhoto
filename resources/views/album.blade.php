@@ -10,15 +10,16 @@
 
     <h1>page des albums</h1>
     <div class="albums-container">
-    <ul>
+    
     @foreach($albums as $album)
+    <ul>
     <div class="album-ticket">
          <div class="ticket-content">
                     <h2>Album Photos</h2>
             <strong>{{ $album->titre }}</strong> 
             (<a href="/{{ $album->id }}">Voir les photos</a>)
     </ul>
-         </div>
+    </div>
     @endforeach
 
 
