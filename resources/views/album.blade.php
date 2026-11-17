@@ -9,14 +9,18 @@
 <body>
 
     <h1>page des albums</h1>
+    <div class="albums-container">
     <ul>
     @foreach($albums as $album)
-        <li>
+    <div class="album-ticket">
+         <div class="ticket-content">
+                    <h2>Album Photos</h2>
             <strong>{{ $album->titre }}</strong> 
             (<a href="/{{ $album->id }}">Voir les photos</a>)
-        </li>
+    </ul>
+         </div>
     @endforeach
-</ul>
+
 
 </body>
 </html>
