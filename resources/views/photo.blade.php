@@ -20,6 +20,8 @@
     @endforeach
 </ul>
 
+<div class="container">
+
 <h3>Ajouter une photo à cet album</h3>
 
 <form action="/photos" method="POST" enctype="multipart/form-data">
@@ -27,23 +29,24 @@
     
     <input type="hidden" name="album_id" value="{{ $album->id }}">
 
-    <div>
+    <div class="form-group">
         <label>Titre :</label>
         <input type="text" name="titre" required>
     </div>
 
-    <div>
+    <div class="form-group">
         <label>Photo (depuis votre ordinateur) :</label>
         <input type="file" name="fichier_photo" accept="image/*" required>
     </div>
 
-    <div>
+    <div class="form-group">
         <label>Note (sur 5) :</label>
         <input type="number" name="note" min="1" max="5" value="5" required>
     </div>
 
-    <div>
+    <div class="form-group">
         <label>Étiquettes :</label>
+        <div class="tags">
         @foreach($tags as $tag)
             <label>
                 <input type="checkbox" name="tags[]" value="{{ $tag->id }}">
@@ -51,9 +54,10 @@
             </label>
         @endforeach
     </div>
-
+ </div>
     <button type="submit">Ajouter la photo</button>
 </form>
 
+</div>
 </body>
 </html>
