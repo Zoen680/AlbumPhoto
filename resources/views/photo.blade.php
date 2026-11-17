@@ -20,5 +20,40 @@
     @endforeach
 </ul>
 
+<h3>Ajouter une photo à cet album</h3>
+
+<form action="/photos" method="POST" enctype="multipart/form-data">
+    @csrf
+    
+    <input type="hidden" name="album_id" value="{{ $album->id }}">
+
+    <div>
+        <label>Titre :</label>
+        <input type="text" name="titre" required>
+    </div>
+
+    <div>
+        <label>Photo (depuis votre ordinateur) :</label>
+        <input type="file" name="fichier_photo" accept="image/*" required>
+    </div>
+
+    <div>
+        <label>Note (sur 5) :</label>
+        <input type="number" name="note" min="1" max="5" value="5" required>
+    </div>
+
+    <div>
+        <label>Étiquettes :</label>
+        @foreach($tags as $tag)
+            <label>
+                <input type="checkbox" name="tags[]" value="{{ $tag->id }}">
+                {{ $tag->nom }}
+            </label>
+        @endforeach
+    </div>
+
+    <button type="submit">Ajouter la photo</button>
+</form>
+
 </body>
 </html>

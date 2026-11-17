@@ -10,3 +10,4 @@ use App\Http\Controllers\PhotoController;
 
 Route::get('/', [AlbumController::class, 'getAlbum']);
 Route::get('/{id}', [PhotoController::class, 'getPhotobyAlbum']);
+Route::post('/photos', [PhotoController::class, 'store']);
