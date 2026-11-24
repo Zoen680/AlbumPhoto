@@ -7,7 +7,7 @@
     <title>Album</title>
 </head>
 <body>
-
+@include('header')
 
 <a href="/">← Retour aux festivals</a>
 
@@ -59,5 +59,7 @@
 </form>
 
 </div>
+
+@include('footer')
 </body>
 </html>

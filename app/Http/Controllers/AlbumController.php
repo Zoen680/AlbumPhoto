@@ -12,5 +12,4 @@ class AlbumController extends Controller
         $albums = DB::select('select * from albums');
         return view('album', ["albums" => $albums]);
     }
-
 }
