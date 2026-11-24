@@ -7,6 +7,7 @@
     <title>Tous les Festivals</title>
 </head>
 <body>
+@include('header')
 
     <h1>page des albums</h1>
     <div class="albums-container">
@@ -22,6 +23,6 @@
     </div>
     @endforeach
 
-
+@include('footer')
 </body>
 </html>
