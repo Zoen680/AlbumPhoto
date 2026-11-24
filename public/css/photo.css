@@ -13,9 +13,10 @@ a{
 
 .container {
     background-color: #fff0df;
-    width: 80%;
-    margin: auto;
-    padding: 40px;
+    width: 50%;
+    max-width: 750px;
+    margin: 20px auto;
+    padding: 15px 25px;
     border-radius: 16px;
     box-sizing: border-box;
 }
@@ -24,16 +25,17 @@ h3 {
     text-align: center;
     font-size: 25px;
     font-weight: normal;
-    margin-bottom: 35px;
+    margin-bottom: 20px;
+    margin-top: 10px;
 }
 
 .form-group {
-    margin-bottom: 20px;
+    margin-bottom: 12px;
 }
 
 .form-group > label {
     display: block;
-    margin-bottom: 8px;
+    margin-bottom: 5px;
     font-weight: bold;
 }
 
