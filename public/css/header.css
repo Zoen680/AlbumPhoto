@@ -1,0 +1,44 @@
+body {
+    font-family: Arial, sans-serif;
+   background: #3F5EFB;
+background: radial-gradient(circle, rgba(63, 94, 251, 1) 0%, rgba(252, 70, 107, 1) 100%);
+}
+
+header{
+    width: 95%;
+    height: 75px;
+    margin: 15px auto;
+    background-color: rgb(255, 255, 255);
+    backdrop-filter: blur(10px);
+    border: 2px solid #333;
+    border-radius: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+
+.logo span {
+    color: #ff4960;
+}
+
+header h1 {
+    font-size: 30px;
+    font-weight: bold;
+    color: #222;
+    text-decoration: none;
+}
+
+header nav a {
+    text-decoration: none;
+    color: black;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+header nav a:hover {
+    color: #ff4960;
+}
+
+
