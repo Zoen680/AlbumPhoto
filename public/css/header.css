@@ -1,12 +1,12 @@
 body {
-    font-family: Arial, sans-serif;
-   background: #3F5EFB;
+font-family: Arial, sans-serif;
+background: #3F5EFB;
 background: radial-gradient(circle, rgba(63, 94, 251, 1) 0%, rgba(252, 70, 107, 1) 100%);
 }
 
 header{
     width: 95%;
-    height: 75px;
+    min-height: 90px;
     margin: 15px auto;
     background-color: rgb(255, 255, 255);
     backdrop-filter: blur(10px);
@@ -15,12 +15,19 @@ header{
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0 30px;
+    padding: 10px 35px;
     box-shadow: 0 3px 8px rgba(0,0,0,0.15);
 }
 
 .logo span {
-    color: #ff4960;
+    color: #ff49b9;
+}
+
+.logo{
+    text-decoration: none;
+    color: black;
+    font-size: 25px;
+    font-weight: bold;
 }
 
 header h1 {
@@ -39,6 +46,23 @@ header nav a {
 
 header nav a:hover {
     color: #ff4960;
+}
+
+.titre-site {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.titre-site h1 {
+    font-size: 35px;
+    margin: 0 0 5px 0;
+    color: #222;
+}
+
+.titre-site p {
+    font-size: 16px;
+    margin: 0;
 }
 
 

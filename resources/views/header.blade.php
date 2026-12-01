@@ -9,8 +9,10 @@
 <body>
     <header>
     <a href="/" class="logo">Foto<span>Spot</span></a>
+    <div class="titre-site">
     <h1>FotoSpot</h1>
     <p>l'album photo qui rassemble vos festivals</p>
+</div>
     <nav>
         <a href="/">Tous les Festivals</a>
     </nav>
