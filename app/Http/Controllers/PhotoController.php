@@ -13,6 +13,13 @@ class PhotoController extends Controller
     $album = DB::select('select * from albums where id = ?', [$id])[0];
     $tags = DB::select('select * from tags');
 
+    foreach ($photobyalbum as $photo) {
+        $photo->tags = DB::select(
+            'select * from tags where id in (select tag_id from possede_tag where photo_id = ?)',
+            [$photo->id]
+        );
+    }
+
     return view('photo', [
         "photos" => $photobyalbum,
         "album" => $album,

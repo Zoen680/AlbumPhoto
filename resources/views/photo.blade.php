@@ -16,6 +16,9 @@
         <li style="margin-bottom: 20px;">
             <strong>{{ $photo->titre }}</strong> (Note : {{ $photo->note }}/5) <br>
             <img src="{{ $photo->url }}" alt="{{ $photo->titre }}" width="300">
+            @foreach($photo->tags as $tag)
+                <span>#{{ $tag->nom }} </span>
+            @endforeach
         </li>
     @endforeach
 </ul>
