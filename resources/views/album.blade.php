@@ -9,7 +9,7 @@
 <body>
 @include('header')
 
-    <h1>page des albums</h1>
+    <h1>Page des Albums</h1>
     <div class="albums-container">
     
     @foreach($albums as $album)
@@ -19,6 +19,7 @@
                     <h2>Album Photos</h2>
             <strong>{{ $album->titre }}</strong> 
             (<a href="/{{ $album->id }}">Voir les photos</a>)
+        </div>  
     </ul>
     </div>
     @endforeach

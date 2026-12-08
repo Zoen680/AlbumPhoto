@@ -6,7 +6,7 @@ padding: 30px;
 }
 
 h1 {
-color: white;
+color: rgb(0, 0, 0);
 margin-bottom: 30px;
 text-align: center;
 
@@ -22,12 +22,11 @@ text-align: center;
 .album-ticket {
     width: 535px;
     height: 199px;
-    background-color: #fff0df;
+    background-color: #ffffff;
+    border: 2px solid #333;
     border-radius: 13px;
-
     display: flex;
     align-items: center;
-
     padding: 15px;
     position: relative;
     overflow: hidden;
