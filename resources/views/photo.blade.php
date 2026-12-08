@@ -15,13 +15,20 @@
     @foreach($photos as $photo)
         <li style="margin-bottom: 20px;">
             <strong>{{ $photo->titre }}</strong> (Note : {{ $photo->note }}/5) <br>
-            <img src="{{ $photo->url }}" alt="{{ $photo->titre }}" width="300">
+            <button class="photo-button" type="button" aria-label="Agrandir la photo : {{ $photo->titre }}">
+                <img src="{{ $photo->url }}" alt="{{ $photo->titre }}" width="300">
+            </button>
             @foreach($photo->tags as $tag)
                 <span>#{{ $tag->nom }} </span>
             @endforeach
         </li>
     @endforeach
 </ul>
+
+<dialog class="photo-lightbox" id="photo-lightbox" aria-label="Photo agrandie">
+    <button class="photo-lightbox__close" type="button" aria-label="Fermer l’agrandissement" autofocus>&times;</button>
+    <img id="photo-lightbox-image" alt="">
+</dialog>
 
 <div class="container">
 
@@ -64,5 +71,28 @@
 </div>
 
 @include('footer')
+<script>
+    const photoLightbox = document.getElementById('photo-lightbox');
+    const photoLightboxImage = document.getElementById('photo-lightbox-image');
+
+    document.querySelectorAll('.photo-button').forEach((button) => {
+        button.addEventListener('click', () => {
+            const image = button.querySelector('img');
+            photoLightboxImage.src = image.src;
+            photoLightboxImage.alt = image.alt;
+            photoLightbox.showModal();
+        });
+    });
+
+    photoLightbox.querySelector('.photo-lightbox__close').addEventListener('click', () => {
+        photoLightbox.close();
+    });
+
+    photoLightbox.addEventListener('click', (event) => {
+        if (event.target === photoLightbox) {
+            photoLightbox.close();
+        }
+    });
+</script>
 </body>
 </html>
