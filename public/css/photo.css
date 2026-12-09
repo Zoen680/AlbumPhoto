@@ -41,13 +41,50 @@ h3 {
 }
 
 input[type="text"],
+input[type="search"],
 input[type="number"],
-input[type="file"] {
+input[type="file"],
+select {
     padding: 10px;
     border: 1px solid #ccc;
     border-radius: 5px;
     width: 100%;
     box-sizing: border-box;
+}
+
+.photo-filters {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+    width: 90%;
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+    box-sizing: border-box;
+    background: white;
+    border: 2px solid #222;
+    border-radius: 16px;
+}
+
+.photo-filter {
+    flex: 1 1 220px;
+}
+
+.photo-filter label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.filter-error {
+    display: block;
+    margin-top: 5px;
+    color: #b00020;
+}
+
+.no-photos {
+    grid-column: 1 / -1;
 }
 
 .tags label {

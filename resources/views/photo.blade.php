@@ -11,8 +11,34 @@
 
 <a href="/">← Retour aux festivals</a>
 
+<form action="{{ url('/' . $album->id) }}" method="GET" class="photo-filters">
+    <div class="photo-filter">
+        <label for="photo-title-search">Rechercher par titre :</label>
+        <input id="photo-title-search" type="search" name="search" value="{{ $filters['search'] ?? '' }}">
+        @error('search')
+            <span class="filter-error">{{ $message }}</span>
+        @enderror
+    </div>
+    <div class="photo-filter">
+        <label for="photo-tag-filter">Filtrer par étiquette :</label>
+        <select id="photo-tag-filter" name="tag">
+            <option value="">Toutes les étiquettes</option>
+            @foreach($tags as $tag)
+                <option value="{{ $tag->id }}" {{ (string) ($filters['tag'] ?? '') === (string) $tag->id ? 'selected' : '' }}>
+                    {{ $tag->nom }}
+                </option>
+            @endforeach
+        </select>
+        @error('tag')
+            <span class="filter-error">{{ $message }}</span>
+        @enderror
+    </div>
+    <button type="submit">Filtrer</button>
+    <a href="{{ url('/' . $album->id) }}">Effacer les filtres</a>
+</form>
+
 <ul>
-    @foreach($photos as $photo)
+    @forelse($photos as $photo)
         <li style="margin-bottom: 20px;">
             <strong>{{ $photo->titre }}</strong> (Note : {{ $photo->note }}/5) <br>
             <button class="photo-button" type="button" aria-label="Agrandir la photo : {{ $photo->titre }}">
@@ -22,7 +48,9 @@
                 <span>#{{ $tag->nom }} </span>
             @endforeach
         </li>
-    @endforeach
+    @empty
+        <li class="no-photos">Aucune photo ne correspond à ces filtres.</li>
+    @endforelse
 </ul>
 
 <dialog class="photo-lightbox" id="photo-lightbox" aria-label="Photo agrandie">
