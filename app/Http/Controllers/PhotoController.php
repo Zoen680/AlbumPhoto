@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class PhotoController extends Controller
@@ -14,6 +17,8 @@ class PhotoController extends Controller
         $filters = $request->validate([
             'search' => ['nullable', 'string', 'max:255'],
             'tag' => ['nullable', 'integer', 'exists:tags,id'],
+            'sort' => ['nullable', 'string', Rule::in(['titre', 'note'])],
+            'direction' => ['nullable', 'string', Rule::in(['asc', 'desc'])],
         ]);
 
         $search = trim($filters['search'] ?? '');
@@ -29,6 +34,11 @@ class PhotoController extends Controller
         if ($tagId !== null) {
             $photoQuery .= ' and id in (select photo_id from possede_tag where tag_id = ?)';
             $bindings[] = $tagId;
+        }
+
+        if ($filters['sort'] ?? null) {
+            $direction = $filters['direction'] ?? 'asc';
+            $photoQuery .= ' order by '.$filters['sort'].' '.$direction;
         }
 
         $photobyalbum = DB::select($photoQuery, $bindings);
@@ -75,6 +85,26 @@ class PhotoController extends Controller
                     'tag_id' => $tagId,
                 ]);
             }
+        }
+
+        return back();
+    }
+
+    public function destroy(int $id): RedirectResponse
+    {
+        $photo = DB::table('photos')->where('id', $id)->first();
+
+        abort_if($photo === null, 404);
+
+        DB::transaction(function () use ($id): void {
+            DB::table('possede_tag')->where('photo_id', $id)->delete();
+            DB::table('photos')->where('id', $id)->delete();
+        });
+
+        $path = parse_url($photo->url, PHP_URL_PATH);
+
+        if (is_string($path) && str_starts_with($path, '/storage/')) {
+            Storage::disk('public')->delete(substr($path, strlen('/storage/')));
         }
 
         return back();

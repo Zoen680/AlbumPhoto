@@ -33,6 +33,27 @@
             <span class="filter-error">{{ $message }}</span>
         @enderror
     </div>
+    <div class="photo-filter">
+        <label for="photo-sort">Trier par :</label>
+        <select id="photo-sort" name="sort">
+            <option value="">Aucun tri</option>
+            <option value="titre" {{ ($filters['sort'] ?? '') === 'titre' ? 'selected' : '' }}>Titre</option>
+            <option value="note" {{ ($filters['sort'] ?? '') === 'note' ? 'selected' : '' }}>Note</option>
+        </select>
+        @error('sort')
+            <span class="filter-error">{{ $message }}</span>
+        @enderror
+    </div>
+    <div class="photo-filter">
+        <label for="photo-sort-direction">Ordre :</label>
+        <select id="photo-sort-direction" name="direction">
+            <option value="asc" {{ ($filters['direction'] ?? 'asc') === 'asc' ? 'selected' : '' }}>Croissant</option>
+            <option value="desc" {{ ($filters['direction'] ?? 'asc') === 'desc' ? 'selected' : '' }}>Décroissant</option>
+        </select>
+        @error('direction')
+            <span class="filter-error">{{ $message }}</span>
+        @enderror
+    </div>
     <button type="submit">Filtrer</button>
     <a href="{{ url('/' . $album->id) }}">Effacer les filtres</a>
 </form>
@@ -47,6 +68,11 @@
             @foreach($photo->tags as $tag)
                 <span>#{{ $tag->nom }} </span>
             @endforeach
+            <form action="{{ url('/photos/' . $photo->id) }}" method="POST">
+                @csrf
+                @method('DELETE')
+                <button type="submit">Supprimer la photo</button>
+            </form>
         </li>
     @empty
         <li class="no-photos">Aucune photo ne correspond à ces filtres.</li>
