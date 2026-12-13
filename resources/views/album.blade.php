@@ -10,7 +10,7 @@
 @include('header')
 
     <h1>Page des Albums</h1>
-    <form action="{{ url('/') }}" method="GET">
+    <form action="{{ url('/') }}" method="GET" class="album-sort-form">
         <label for="album-sort">Trier par :</label>
         <select id="album-sort" name="sort">
             <option value="">Aucun tri</option>
@@ -37,16 +37,15 @@
     <div class="albums-container">
     
     @foreach($albums as $album)
-    <ul>
     <div class="album-ticket">
          <div class="ticket-content">
                     <h2>Album Photos</h2>
             <strong>{{ $album->titre }}</strong> 
             (<a href="/{{ $album->id }}">Voir les photos</a>)
         </div>  
-    </ul>
     </div>
     @endforeach
+    </div>
 
 @include('footer')
 </body>
