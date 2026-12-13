@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1:3306
--- Généré le : dim. 13 déc. 2026 à 10:36
+-- Généré le : dim. 13 déc. 2026 à 10:57
 -- Version du serveur : 8.4.7
 -- Version de PHP : 8.3.28
 
@@ -312,7 +312,7 @@ CREATE TABLE IF NOT EXISTS `sessions` (
 
 INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
 ('3D8DH9tD283Lb70ZE5GMTjDyeOREJC713QJU2reb', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.150.0 Chrome/150.0.7871.250 Electron/43.8.13 Safari/537.36', 'eyJfdG9rZW4iOiJVcGNzdFBuRTdCS1Rua2lqcXBITHhiZ0VXM3ZJbENGVUk1dUtjMHlOIiwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cL2xvY2FsaG9zdDo4MDAwXC8zIiwicm91dGUiOm51bGx9LCJfZmxhc2giOnsib2xkIjpbXSwibmV3IjpbXX19', 1797157839),
-('pM3WVuGVbsbLwc0o0UDWMTVj7BKn5Hu9uMQqwfOT', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJ1V1F6c216eUJXZWhOZDJSNTg5V3dBeXFMeElQMmNjRU5jS2JjTjZRIiwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cL2xvY2FsaG9zdDo4MDAwIiwicm91dGUiOm51bGx9LCJfZmxhc2giOnsib2xkIjpbXSwibmV3IjpbXX19', 1797158106);
+('pM3WVuGVbsbLwc0o0UDWMTVj7BKn5Hu9uMQqwfOT', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJ1V1F6c216eUJXZWhOZDJSNTg5V3dBeXFMeElQMmNjRU5jS2JjTjZRIiwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cL2xvY2FsaG9zdDo4MDAwXC8xIiwicm91dGUiOm51bGx9LCJfZmxhc2giOnsib2xkIjpbXSwibmV3IjpbXX19', 1797159272);
 
 -- --------------------------------------------------------
 
@@ -332,10 +332,10 @@ CREATE TABLE IF NOT EXISTS `tags` (
 --
 
 INSERT INTO `tags` (`id`, `nom`) VALUES
-(1, 'neige'),
+(1, 'Public'),
 (2, 'vacances'),
-(3, 'mer'),
-(4, 'repas');
+(3, 'Scene'),
+(4, 'Couleurs');
 
 -- --------------------------------------------------------
 
